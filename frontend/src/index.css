@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 158 64% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 158 64% 96%;
+  --accent-foreground: 158 64% 25%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 158 64% 40%;
+  --radius: 0.75rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* single-element animation trigger is defined later together with reveal styles */
+
+@keyframes floatY {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.animate-float {
+  animation: floatY 6s ease-in-out infinite;
+}
+
+/* Simple stagger utility for small lists/grids */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(12px);
+  will-change: transform, opacity;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 0.04s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.22s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.28s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.34s;
+}
+.stagger.in-view > * {
+  animation: fadeUp 600ms cubic-bezier(0.22, 0.9, 0.32, 1) both;
+}
+.stagger.in-view > *:nth-child(1) {
+  animation-delay: 0.04s;
+}
+.stagger.in-view > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.stagger.in-view > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.stagger.in-view > *:nth-child(4) {
+  animation-delay: 0.22s;
+}
+.stagger.in-view > *:nth-child(5) {
+  animation-delay: 0.28s;
+}
+.stagger.in-view > *:nth-child(6) {
+  animation-delay: 0.34s;
+}
+
+/* Micro-interaction polish */
+.pop-on-hover:hover {
+  transform: translateY(-3px) scale(1.01);
+  transition: transform 180ms ease;
+}
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(8px) scale(0.995);
+  will-change: transform, opacity;
+}
+.animate-fade-up.in-view {
+  animation: fadeUp 600ms cubic-bezier(0.22, 0.9, 0.32, 1) both;
+}
